@@ -1,5 +1,3 @@
-# Celeris Wiki
-
 ## Overview
 
 Celeris is a high-performance backend technology built with C++. Inspired by the Latin word for "fast" or "rapid," Celeris is designed to provide a modern and efficient way to build backend APIs. It combines the power of C++ with a clean, developer-friendly API similar to popular frameworks like FastAPI and Node.js.
