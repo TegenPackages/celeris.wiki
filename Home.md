@@ -94,7 +94,3 @@ Celeris is licensed under the **GNU General Public License**. For more details, 
 
 ## **Contact**  
 For questions, issues, or feature requests, please open an issue on [GitHub](https://github.com/Alazar42/Celeris.git) or contact us at [alazartesfaye42@gmail.com](mailto:alazartesfaye42@gmail.com).
-
----
-
-This version is now ready to be added to your Celeris wiki! Feel free to copy and use it directly.
