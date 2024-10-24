@@ -1,24 +1,27 @@
-## Overview
+# **Celeris: High-Performance C++ Backend Framework** 🚀
 
-Celeris is a high-performance backend technology built with C++. Inspired by the Latin word for "fast" or "rapid," Celeris is designed to provide a modern and efficient way to build backend APIs. It combines the power of C++ with a clean, developer-friendly API similar to popular frameworks like FastAPI and Node.js.
+## **Overview**  
+**Celeris** is a high-performance backend technology built with C++. Inspired by the Latin word for "fast" or "rapid," Celeris provides a modern and efficient way to build backend APIs. It combines the power and speed of C++ with a clean, developer-friendly API design, similar to popular frameworks like **FastAPI** or **Node.js**.
 
-## Features
+---
 
-- **High Performance**: Utilizes the speed of C++ to deliver fast and efficient API handling for high-demand applications.
-- **Dynamic Routing**: Easily define routes with support for both GET and POST methods.
-- **JSON Handling**: Built-in support for JSON serialization and deserialization using the nlohmann JSON library.
-- **Extensible**: Modular design allows for easy addition of new features and extensions.
+## **Features**  
+- **High Performance**: Leverages C++’s speed for fast and efficient API handling, ideal for high-demand applications.  
+- **Dynamic Routing**: Simple and flexible route definition with built-in support for GET and POST methods.  
+- **JSON Handling**: Provides built-in serialization and deserialization of JSON using the **nlohmann JSON** library.  
+- **Extensible**: Modular design allows easy addition of new features and extensions.
 
-## Installation
+---
 
+## **Installation**  
 To get started with Celeris, follow these steps:
 
-1. **Clone the Repository**:
+1. **Clone the Repository**:  
    ```bash
    git clone https://github.com/Alazar42/Celeris.git
    ```
 
-2. **Build the Project**:
+2. **Build the Project**:  
    ```bash
    cd Celeris
    mkdir build && cd build
@@ -26,53 +29,72 @@ To get started with Celeris, follow these steps:
    make
    ```
 
-## Getting Started
+   Celeris comes with pre-included dependencies like Boost and nlohmann JSON, so there’s no need to install them separately.
 
-Here’s a basic example of setting up a simple server with Celeris:
+---
+
+## **Getting Started**  
+Here’s a basic example to set up a simple server using Celeris:
 
 ```cpp
-#include "celeris/celeris.hpp"
-#include <nlohmann/json.hpp>
-
-int main() {
-    // Create a Celeris server instance
-    Celeris app(8080);
-
-    // Define a simple GET route
-    app.get("/hello", [](const Request& req, Response& res) {
-        nlohmann::json json_response = {{"message", "Hello, world!"}};
-        res.set_json(json_response);
-    });
-
-    // Define a POST route
-    app.post("/echo", [](const Request& req, Response& res) {
-        nlohmann::json json_request = nlohmann::json::parse(req.body);
-        res.set_json(json_request);
-    });
-
-    // Start the server
-    app.listen();
-
-    return 0;
-}
+#include <celeris/celeris.hpp>
+    int main() {
+        // Create a Celeris server instance
+        Celeris app(8080, "127.0.0.1");
+    
+        // Define a simple GET route
+        app.get("/hello", [](const Request& req, Response& res) {
+            nlohmann::json json_response = {{"message", "Hello, world!"}};
+            res.set_json(json_response);
+        });
+    
+        // Define a POST route
+        app.post("/echo", [](const Request& req, Response& res) {
+            nlohmann::json json_request = nlohmann::json::parse(req.body);
+            res.set_json(json_request);
+        });
+    
+        // Start the server
+        app.listen();
+    
+        return 0;
+    }
 ```
 
-## Contributing
+**Explanation**:
+- Creates a Celeris server instance on port **8080**.  
+- Defines a simple GET route (`/hello`) that responds with a JSON message.  
+- Defines a POST route (`/echo`) that echoes the received JSON request back in the response.  
+- Starts the server and listens for incoming requests.
 
-Celeris is in active development, and contributions are welcome! To contribute:
+---
 
-1. **Fork the Repository**.
-2. **Create a New Branch**:
+## **Contributing**  
+Celeris is actively developed, and we encourage contributions! Here’s how you can contribute:
+
+1. **Fork the Repository**.  
+2. **Create a New Branch**:  
    ```bash
    git checkout -b feature-branch
    ```
-3. **Make Your Changes**.
-4. **Submit a Pull Request**.
+3. **Make Your Changes**.  
+4. **Submit a Pull Request** with a clear description of your changes.
 
-## License
+### **Looking for Contributors**  
+We’re seeking collaborators to help expand Celeris, particularly for adding:  
+- **Database Integration** (preferably with ORM support)  
+- **WebSocket Support**  
 
-Celeris is licensed under the GNU General Public License. See the [LICENSE](LICENSE) file for more information.
+---
 
-## Contact
+## **License**  
+Celeris is licensed under the **GNU General Public License**. For more details, see the [LICENSE](https://github.com/Alazar42/Celeris/blob/main/LICENSE) file.
 
-For questions, issues, or feature requests, please open an issue on GitHub or contact us at [alazartesfaye42@gmail.com](mailto:alazartesfaye42@gmail.com).
+---
+
+## **Contact**  
+For questions, issues, or feature requests, please open an issue on [GitHub](https://github.com/Alazar42/Celeris.git) or contact us at [alazartesfaye42@gmail.com](mailto:alazartesfaye42@gmail.com).
+
+---
+
+This version is now ready to be added to your Celeris wiki! Feel free to copy and use it directly.
